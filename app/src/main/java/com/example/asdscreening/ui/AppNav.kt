@@ -38,7 +38,7 @@ fun AppNav() {
         is Screen.Trial -> {
             val next = { screen = if (s.n < 10) Screen.Trial(s.n + 1) else Screen.Onboarding }
             when (s.n) {
-                1 -> Trial1Screen(next)
+                1 -> Trial1Screen(session, next)
                 2 -> Trial2Screen(next)
                 3 -> Trial3Screen(next)
                 4 -> Trial4Screen(next)

@@ -22,6 +22,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
@@ -38,14 +39,19 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.asdscreening.ui.theme.Palette
-import androidx.compose.material3.ExperimentalMaterial3Api
 
 /** Данные текущей сессии. TODO: сохранять (DataStore/Room) и писать в session_metadata.csv. */
 class SessionConfig {
     var subjectId by mutableStateOf("NPSY_ASD_001")
     var ageMonths by mutableStateOf("60")
     var hand by mutableStateOf("Правая")
+
+    // для session_metadata.csv (UI для ввода пока нет)
+    var gender: String = ""
+    var diagnosisGroup: String = ""
+    var lastMetaKey: String? = null   // чтобы не дублировать строку метаданных
 }
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreen(session: SessionConfig, onClose: () -> Unit, onOpenTrial: (Int) -> Unit) {
